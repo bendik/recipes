@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : gcem
+version     : "1.18.0"
+release     : 1
+homepage    : https://github.com/kthohr/gcem
+upstreams   :
+    - https://github.com/kthohr/gcem/archive/refs/tags/v1.18.0.tar.gz : 8e71a9f5b62956da6c409dda44b483f98c4a98ae72184f3aa4659ae5b3462e61
+summary     : Header-only C++ compile-time math library
+description : |
+    GCE-Math (gcem) is a templated C++ library enabling compile-time
+    computation of mathematical functions. It is used by other libraries
+    (such as StatsLib and FluidSynth) that need constexpr math support.
+license     : 
+    - Apache-2.0
+setup       : |
+    %cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
+packages    :
+    - "%(name)":
+        paths:
+            - /usr
