@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 AerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : fluidsynth
+version     : "2.5.6"
+release     : 1
+homepage    : https://github.com/FluidSynth/fluidsynth
+upstreams   :
+    - https://github.com/FluidSynth/fluidsynth/archive/refs/tags/v2.5.6.tar.gz : 0825f024c9cf7a18073739b83612d46542ecbfb349ae9147a1e9f08e2d524407
+summary     : Real-time software synthesizer based on the SoundFont 2 specification
+description : |
+    FluidSynth is a real-time software synthesizer based on the SoundFont 2
+    specification. It reads and handles MIDI events from the MIDI input
+    device, and generates audio. FluidSynth can be used to render MIDI
+    input in real time, or offline to a file.
+license     :
+    - LGPL-2.1-or-later
+builddeps   :
+    - pkgconfig(alsa)
+    - pkgconfig(dbus-1)
+    - pkgconfig(glib-2.0)
+    - pkgconfig(gobject-2.0)
+    - pkgconfig(libpipewire-0.3)
+    - pkgconfig(libpulse)
+    - pkgconfig(libsystemd)
+    - pkgconfig(readline)
+    - pkgconfig(samplerate)
+    - pkgconfig(sndfile)
+    - gcem
+    - ladspa-devel
+    # jack2/libinstpatch are not yet packaged; those features are auto-disabled by cmake
+setup       : |
+    %cmake
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install
